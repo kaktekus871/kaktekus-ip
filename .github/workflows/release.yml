@@ -1,0 +1,230 @@
+name: Standalone Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            platform: macos-arm64
+            architecture: arm64
+
+          - os: macos-15-intel
+            platform: macos-x64
+            architecture: x64
+
+          - os: windows-2022
+            platform: windows-x64
+            architecture: x64
+
+          - os: ubuntu-22.04
+            platform: linux-x64
+            architecture: x64
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          architecture: ${{ matrix.architecture }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+          python -m pip install pyinstaller
+
+      - name: Check code quality
+        run: python -m ruff check .
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Verify version and architecture
+        shell: python
+        env:
+          EXPECTED_ARCH: ${{ matrix.architecture }}
+        run: |
+          import os
+          import platform
+          from kaktekus_ip import __version__
+
+          machine = platform.machine().lower()
+          expected = os.environ["EXPECTED_ARCH"]
+
+          architectures = {
+              "arm64": {"arm64", "aarch64"},
+              "x64": {"x86_64", "amd64"},
+          }
+
+          assert machine in architectures[expected], machine
+
+          if os.environ["GITHUB_REF_TYPE"] == "tag":
+              assert os.environ["GITHUB_REF_NAME"] == f"v{__version__}"
+
+          print(f"Version: {__version__}")
+          print(f"Architecture: {machine}")
+
+      - name: Build standalone executable
+        run: >
+          python -m PyInstaller
+          --name kip
+          --onefile
+          --console
+          --clean
+          --noconfirm
+          --collect-data certifi
+          --distpath dist/standalone
+          --workpath build/standalone
+          launcher.py
+
+      - name: Test standalone executable
+        shell: python
+        run: |
+          import json
+          import platform
+          import subprocess
+          from pathlib import Path
+          from kaktekus_ip import __version__
+
+          name = "kip.exe" if platform.system() == "Windows" else "kip"
+          executable = Path("dist/standalone", name).resolve()
+
+          version = subprocess.check_output(
+              [str(executable), "--version"],
+              text=True,
+              timeout=60,
+          ).strip()
+
+          assert version == f"kaktekus-ip {__version__}", version
+
+          subprocess.run(
+              [str(executable), "--help"],
+              check=True,
+              timeout=60,
+          )
+
+          output = subprocess.check_output(
+              [str(executable), "-a", "--json"],
+              text=True,
+              timeout=60,
+          )
+
+          data = json.loads(output)
+          assert data["interfaces"]
+
+          print("Standalone executable tests passed.")
+
+      - name: Create release archive
+        shell: python
+        env:
+          TARGET_PLATFORM: ${{ matrix.platform }}
+        run: |
+          import os
+          import shutil
+          import platform
+          from pathlib import Path
+          from kaktekus_ip import __version__
+
+          target = os.environ["TARGET_PLATFORM"]
+          name = "kip.exe" if platform.system() == "Windows" else "kip"
+
+          staging = Path("build/release")
+          staging.mkdir(parents=True, exist_ok=True)
+
+          shutil.copy2(Path("dist/standalone", name), staging)
+          shutil.copy2("LICENSE", staging)
+          shutil.copy2("README.md", staging)
+
+          output = Path("release")
+          output.mkdir(exist_ok=True)
+
+          archive = output / f"kaktekus-ip-{__version__}-{target}"
+          archive_format = "zip" if platform.system() == "Windows" else "gztar"
+
+          shutil.make_archive(
+              str(archive),
+              archive_format,
+              root_dir=staging,
+          )
+
+      - name: Upload release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaktekus-ip-${{ matrix.platform }}
+          path: release/*
+          if-no-files-found: error
+          retention-days: 14
+
+  checksums:
+    name: Generate SHA-256 checksums
+    needs: build
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Download all builds
+        uses: actions/download-artifact@v4
+        with:
+          pattern: kaktekus-ip-*
+          path: release
+          merge-multiple: true
+
+      - name: Generate checksums
+        working-directory: release
+        run: |
+          sha256sum *.tar.gz *.zip > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Upload complete release
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: release/*
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish GitHub Release
+    needs: checksums
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download release assets
+        uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+          path: release
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            release/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "kaktekus IP $GITHUB_REF_NAME" \
+            --generate-notes \
+            --prerelease
