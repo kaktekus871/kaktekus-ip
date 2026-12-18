@@ -6,6 +6,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)](https://github.com/kaktekus871/kaktekus-ip)
 [![Downloads](https://img.shields.io/pypi/dm/kaktekus-ip)](https://pypi.org/project/kaktekus-ip/)
+[![GitHub Release](https://img.shields.io/github/v/release/kaktekus871/kaktekus-ip?include_prereleases)](https://github.com/kaktekus871/kaktekus-ip/releases)
 
 A lightweight cross-platform CLI tool for public and local IP address detection.
 
@@ -386,12 +387,12 @@ View the latest results on the [GitHub Actions page](https://github.com/kaktekus
 - [x] Python package building
 - [x] GitHub publication
 - [x] TestPyPI publication
-- [ ] Official PyPI publication
-- [ ] GitHub Releases
-- [ ] Standalone macOS ARM64 executable
-- [ ] Standalone macOS x64 executable
-- [ ] Standalone Windows executable
-- [ ] Standalone Linux executable
+- [x] Official PyPI publication
+- [x] GitHub Releases
+- [x] Standalone macOS ARM64 executable
+- [x] Standalone macOS x64 executable
+- [x] Standalone Windows executable
+- [x] Standalone Linux executable
 - [ ] Real-world public IPv6 verification
 - [ ] Trusted Publishing
 - [ ] Automated release pipeline

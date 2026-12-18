@@ -1,0 +1,94 @@
+name: Publish to PyPI
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pypi-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Test and build Python package
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Verify release version
+        shell: python
+        run: |
+          import os
+          from kaktekus_ip import __version__
+
+          expected = f"v{__version__}"
+          actual = os.environ["GITHUB_REF_NAME"]
+
+          if actual != expected:
+              raise SystemExit(
+                  f"Version mismatch: {actual} != {expected}"
+              )
+
+          print(f"Release version: {__version__}")
+
+      - name: Check code quality
+        run: python -m ruff check .
+
+      - name: Run automated tests
+        run: python -m pytest --cov=kaktekus_ip
+
+      - name: Build package
+        run: python -m build
+
+      - name: Validate package
+        run: python -m twine check --strict dist/*
+
+      - name: Upload Python package
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-package
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish package to PyPI
+    needs: build
+    runs-on: ubuntu-24.04
+
+    environment:
+      name: pypi
+      url: https://pypi.org/project/kaktekus-ip/
+
+    permissions:
+      id-token: write
+
+    steps:
+      - name: Download Python package
+        uses: actions/download-artifact@v4
+        with:
+          name: python-package
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
