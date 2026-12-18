@@ -1,7 +1,7 @@
 # 🌵 kaktekus-ip
 
 ![Version](https://img.shields.io/badge/version-0.5.0-green)
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
 
@@ -36,7 +36,7 @@ The IP addresses above are examples.
 
 ## Requirements
 
-- Python 3.9 or newer.
+- Python 3.10 or newer.
 - Internet connection for public IP detection.
 
 ## Installation
@@ -186,9 +186,9 @@ python -m build
 
 | Platform | Status |
 |---|---|
-| macOS | Tested manually |
-| Windows | Verification pending |
-| Linux | Verification pending |
+| macOS | Tested |
+| Windows | Tested via GitHub Actions |
+| Linux | Tested via GitHub Actions |
 
 ## Roadmap
 

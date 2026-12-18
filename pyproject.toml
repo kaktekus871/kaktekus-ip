@@ -7,7 +7,7 @@ name = "kaktekus-ip"
 dynamic = ["version"]
 description = "A lightweight cross-platform IP address CLI tool"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 
 license = "MIT"
 license-files = ["LICENSE"]
@@ -35,7 +35,6 @@ classifiers = [
     "Operating System :: Microsoft :: Windows",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -74,7 +73,7 @@ addopts = "-v"
 
 [tool.ruff]
 line-length = 88
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
