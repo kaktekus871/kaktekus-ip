@@ -1,11 +1,13 @@
-# 🌵 kaktekus-ip
+# 🌵 kaktekus IP
 
-![Version](https://img.shields.io/badge/version-0.5.0-green)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey)
+[![PyPI](https://img.shields.io/pypi/v/kaktekus-ip)](https://pypi.org/project/kaktekus-ip/)
+[![Python](https://img.shields.io/pypi/pyversions/kaktekus-ip)](https://pypi.org/project/kaktekus-ip/)
+[![Tests](https://github.com/kaktekus871/kaktekus-ip/actions/workflows/tests.yml/badge.svg)](https://github.com/kaktekus871/kaktekus-ip/actions/workflows/tests.yml)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)](https://github.com/kaktekus871/kaktekus-ip)
+[![Downloads](https://img.shields.io/pypi/dm/kaktekus-ip)](https://pypi.org/project/kaktekus-ip/)
 
-A lightweight, cross-platform command-line tool for displaying public and local IP addresses.
+A lightweight cross-platform CLI tool for public and local IP address detection.
 
 No need to open websites or search through system settings. Just run `kip` in your terminal.
 
@@ -18,8 +20,10 @@ No need to open websites or search through system settings. Just run `kip` in yo
 - Secure HTTPS requests with certificate verification.
 - Colored terminal output.
 - JSON output for scripts and automation.
-- Network diagnostics.
-- Designed for macOS, Windows, and Linux.
+- Debug mode for network diagnostics.
+- Cross-platform support for macOS, Windows, and Linux.
+- Simple installation with pip or pipx.
+- Open-source software under the MIT License.
 
 ## Preview
 
@@ -39,23 +43,44 @@ The IP addresses above are examples.
 - Python 3.10 or newer.
 - Internet connection for public IP detection.
 
+All required Python dependencies are installed automatically.
+
 ## Installation
 
-Download or clone the repository and open its directory in your terminal.
+### Using pip
 
-### macOS and Linux
+```bash
+pip install kaktekus-ip
+```
+
+### Using pipx (recommended)
+
+```bash
+pipx install kaktekus-ip
+```
+
+Using pipx keeps the application and its dependencies isolated from other Python packages.
+
+### Installing from source
+
+Clone the repository:
+
+```bash
+git clone https://github.com/kaktekus871/kaktekus-ip.git
+cd kaktekus-ip
+```
+
+#### macOS and Linux
 
 ```bash
 python3 -m pip install .
 ```
 
-### Windows
+#### Windows
 
 ```powershell
 py -m pip install .
 ```
-
-All required dependencies are installed automatically.
 
 Alternatively, if you have pipx installed:
 
@@ -63,7 +88,37 @@ Alternatively, if you have pipx installed:
 pipx install .
 ```
 
+## Updating
+
+### Using pip
+
+```bash
+pip install --upgrade kaktekus-ip
+```
+
+### Using pipx
+
+```bash
+pipx upgrade kaktekus-ip
+```
+
+## Uninstalling
+
+### Using pip
+
+```bash
+pip uninstall kaktekus-ip
+```
+
+### Using pipx
+
+```bash
+pipx uninstall kaktekus-ip
+```
+
 ## Usage
+
+Run the following command to display your public and local IPv4 addresses:
 
 ```bash
 kip
@@ -73,7 +128,7 @@ kip
 
 | Command | Description |
 |---|---|
-| `kip` | Show public and local IPv4 |
+| `kip` | Show public and local IPv4 addresses |
 | `kip -4` | Use IPv4 |
 | `kip -6` | Use IPv6 |
 | `kip -p` | Show public IP only |
@@ -82,27 +137,70 @@ kip
 | `kip -a -4` | Show IPv4 interfaces |
 | `kip -a -6` | Show IPv6 interfaces |
 | `kip -j` | Output data as JSON |
-| `kip --no-color` | Disable colors |
+| `kip --no-color` | Disable colored output |
 | `kip --debug` | Show diagnostic information |
 | `kip -v` | Show application version |
 | `kip -h` | Show help |
 
-Options can be combined where applicable.
+### Command examples
+
+Show public IPv4:
+
+```bash
+kip -p -4
+```
+
+Show public IPv6:
 
 ```bash
 kip -p -6
+```
+
+Show local IPv4:
+
+```bash
 kip -l -4
+```
+
+Show all network interfaces:
+
+```bash
+kip -a
+```
+
+Show network interfaces as JSON:
+
+```bash
 kip -a --json
+```
+
+Enable IPv6 diagnostics:
+
+```bash
 kip -6 --debug
 ```
 
-## JSON output
+Disable colored output:
+
+```bash
+kip --no-color
+```
+
+Run the application as a Python module:
+
+```bash
+python -m kaktekus_ip
+```
+
+## JSON Output
+
+JSON output is useful for scripts, automation, and integration with other applications.
 
 ```bash
 kip --json
 ```
 
-Example:
+Example output:
 
 ```json
 {
@@ -116,21 +214,31 @@ Unavailable IP addresses are represented as `null`.
 
 Diagnostic messages are written to stderr and do not interfere with JSON output.
 
+## Exit Codes
+
+| Code | Description |
+|---|---|
+| `0` | Requested operation completed successfully |
+| `1` | One or more requested IP addresses or interfaces are unavailable |
+| `2` | Invalid command-line arguments |
+
 ## VPN and IPv6
 
 When using a VPN, the public IP address may belong to the VPN server.
 
 The local IP address is determined by the operating system's selected network route and may belong to a virtual network interface.
 
-Public IPv6 detection requires working IPv6 connectivity. An unavailable public IPv6 address does not necessarily indicate an application error.
+Public IPv6 detection requires working IPv6 connectivity.
+
+An unavailable public IPv6 address does not necessarily indicate an application error.
 
 ## Privacy
 
 Public IP detection uses external HTTPS services:
 
-- ipify
+- [ipify](https://www.ipify.org/)
 - Amazon AWS Check IP
-- icanhazip
+- [icanhazip](https://icanhazip.com/)
 
 These services receive network requests and can see the public IP address associated with the connection.
 
@@ -138,13 +246,64 @@ Local IP detection and network interface listing do not require requests to exte
 
 The application does not intentionally collect analytics, store IP address history, or transmit local network addresses to these services.
 
+## Security
+
+- Public IP detection uses HTTPS.
+- SSL/TLS certificate verification is enabled.
+- Responses from external IP services are validated.
+- Alternative IP services are used when a request fails.
+
+If you discover a security issue, please report it responsibly.
+
 ## Dependencies
 
-- `certifi` — trusted SSL certificates.
-- `psutil` — network interface information.
-- `rich` — terminal formatting and colors.
+| Dependency | Purpose |
+|---|---|
+| [certifi](https://pypi.org/project/certifi/) | Trusted SSL/TLS certificates |
+| [psutil](https://pypi.org/project/psutil/) | Network interface information |
+| [rich](https://pypi.org/project/rich/) | Terminal formatting and colors |
+
+## Platform Support
+
+| Platform | Status |
+|---|---|
+| macOS | Tested locally and via GitHub Actions |
+| Windows | Tested via GitHub Actions |
+| Linux | Tested via GitHub Actions |
+
+Automated tests cover Python versions 3.10 through 3.14.
+
+## Project Structure
+
+```text
+kaktekus-ip/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── kaktekus_ip/
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── cli.py
+│   ├── network.py
+│   └── ui.py
+├── tests/
+│   ├── test_cli.py
+│   └── test_network.py
+├── .gitignore
+├── CHANGELOG.md
+├── LICENSE
+├── README.md
+└── pyproject.toml
+```
 
 ## Development
+
+Clone the repository:
+
+```bash
+git clone https://github.com/kaktekus871/kaktekus-ip.git
+cd kaktekus-ip
+```
 
 Install the project with development dependencies:
 
@@ -152,43 +311,63 @@ Install the project with development dependencies:
 python -m pip install -e ".[dev]"
 ```
 
-Run tests:
+### Run tests
 
 ```bash
 python -m pytest
 ```
 
-Check code quality:
+### Check code quality
 
 ```bash
 python -m ruff check .
 ```
 
-Format code:
+### Automatically fix linting issues
+
+```bash
+python -m ruff check --fix .
+```
+
+### Format code
 
 ```bash
 python -m ruff format .
 ```
 
-Check test coverage:
+### Check test coverage
 
 ```bash
-python -m pytest --cov=kaktekus_ip
+python -m pytest --cov=kaktekus_ip --cov-report=term-missing
 ```
 
-Build the package:
+### Build the package
 
 ```bash
 python -m build
 ```
 
-## Platform support
+### Validate the package
 
-| Platform | Status |
-|---|---|
-| macOS | Tested |
-| Windows | Tested via GitHub Actions |
-| Linux | Tested via GitHub Actions |
+```bash
+python -m twine check --strict dist/*
+```
+
+## Continuous Integration
+
+The project uses GitHub Actions for automated testing.
+
+The CI workflow includes:
+
+- Cross-platform testing.
+- Multiple Python versions.
+- Code quality checks with Ruff.
+- Automated tests with pytest.
+- Test coverage checks.
+- CLI installation verification.
+- Python package building.
+
+View the latest results on the [GitHub Actions page](https://github.com/kaktekus871/kaktekus-ip/actions).
 
 ## Roadmap
 
@@ -201,19 +380,47 @@ python -m build
 - [x] Colored terminal output
 - [x] JSON output
 - [x] Debug mode
-- [ ] Complete automated testing
-- [ ] Cross-platform verification
-- [ ] PyPI publication
-- [ ] Standalone executables
+- [x] Automated tests
+- [x] Code quality checks
+- [x] Cross-platform CI verification
+- [x] Python package building
+- [x] GitHub publication
+- [x] TestPyPI publication
+- [ ] Official PyPI publication
+- [ ] GitHub Releases
+- [ ] Standalone macOS ARM64 executable
+- [ ] Standalone macOS x64 executable
+- [ ] Standalone Windows executable
+- [ ] Standalone Linux executable
+- [ ] Real-world public IPv6 verification
+- [ ] Trusted Publishing
+- [ ] Automated release pipeline
 - [ ] Stable v1.0.0 release
 
 ## Contributing
 
 Contributions, bug reports, and feature suggestions are welcome.
 
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Run tests and code quality checks.
+5. Submit a pull request.
+
+Report bugs or request features through [GitHub Issues](https://github.com/kaktekus871/kaktekus-ip/issues).
+
+## Project Links
+
+- [GitHub Repository](https://github.com/kaktekus871/kaktekus-ip)
+- [PyPI](https://pypi.org/project/kaktekus-ip/)
+- [TestPyPI](https://test.pypi.org/project/kaktekus-ip/)
+- [GitHub Actions](https://github.com/kaktekus871/kaktekus-ip/actions)
+- [GitHub Releases](https://github.com/kaktekus871/kaktekus-ip/releases)
+- [Issue Tracker](https://github.com/kaktekus871/kaktekus-ip/issues)
+
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the version history.
+See [CHANGELOG.md](CHANGELOG.md) for the complete version history.
 
 ## License
 
@@ -223,6 +430,10 @@ Copyright © 2026 kaktekus.
 
 ## Author
 
-Developed by **kaktekus** 🌵
+Developed by **[kaktekus](https://github.com/kaktekus871)** 🌵
 
-Simple tools for everyday tasks.
+---
+
+**🌵 kaktekus IP**
+
+*Simple tools for everyday tasks.*
