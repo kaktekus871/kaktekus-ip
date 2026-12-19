@@ -1,5 +1,49 @@
 # Changelog
 
+## [0.6.0] - 2026-12-20
+
+### Network Intelligence Update
+
+### Added
+
+- Public IP geolocation with country, region, city, ISP, organization, ASN, and timezone information.
+- Network diagnostics for DNS, TCP, HTTPS, IPv4, and IPv6 connectivity.
+- HTTPS response status and response time measurement.
+- Concurrent IPv4 and IPv6 discovery.
+- Configurable network operation timeout.
+- New `--info` (`-i`) command.
+- New `--check` (`-c`) command.
+- New `--dual` (`-d`) command.
+- New `--timeout` (`-t`) argument.
+- JSON output for all new operating modes.
+- Centralized application constants.
+- Extended automated tests for networking, geolocation, diagnostics, and CLI functionality.
+- PyPI Trusted Publishing workflow configuration.
+
+### Changed
+
+- Refactored the network core.
+- Improved SSL context management with caching.
+- Improved network error handling.
+- Extended command-line argument validation.
+- Unified Rich terminal output formatting.
+- Updated project documentation.
+- Improved test coverage.
+
+### Security
+
+- Added validation of public unicast IP addresses before geolocation requests.
+- Added geolocation response size limits.
+- Added validation of IP addresses returned by the geolocation provider.
+- Preserved HTTPS certificate verification.
+
+### Compatibility
+
+- Maintained existing CLI commands and JSON output structures.
+- Maintained Python 3.10+ support.
+- Maintained macOS, Windows, and Linux support.
+- No additional runtime dependencies.
+
 ## [0.5.0]
 
 ### Added

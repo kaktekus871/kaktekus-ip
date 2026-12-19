@@ -108,7 +108,7 @@ def test_ipv6_argument():
     ) as mock:
         assert run_cli("-p", "-6") == 0
 
-        mock.assert_called_once_with(6)
+        mock.assert_called_once_with(6, 3.0)
 
 
 def test_no_color(capsys):
