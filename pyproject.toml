@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kaktekus-ip"
 dynamic = ["version"]
-description = "A lightweight cross-platform IP address CLI tool"
+description = "A lightweight cross-platform CLI for IP discovery, geolocation and network diagnostics"
 readme = "README.md"
 requires-python = ">=3.10"
 
@@ -25,6 +25,11 @@ keywords = [
     "terminal",
     "public-ip",
     "local-ip",
+    "geolocation",
+    "diagnostics",
+    "dual-stack",
+    "dns",
+    "connectivity",
 ]
 
 classifiers = [

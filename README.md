@@ -3,205 +3,236 @@
 [![PyPI](https://img.shields.io/pypi/v/kaktekus-ip)](https://pypi.org/project/kaktekus-ip/)
 [![Python](https://img.shields.io/pypi/pyversions/kaktekus-ip)](https://pypi.org/project/kaktekus-ip/)
 [![Tests](https://github.com/kaktekus871/kaktekus-ip/actions/workflows/tests.yml/badge.svg)](https://github.com/kaktekus871/kaktekus-ip/actions/workflows/tests.yml)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/kaktekus871/kaktekus-ip?include_prereleases)](https://github.com/kaktekus871/kaktekus-ip/releases)
+[![License](https://img.shields.io/github/license/kaktekus871/kaktekus-ip)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-blue)](https://github.com/kaktekus871/kaktekus-ip)
 [![Downloads](https://img.shields.io/pypi/dm/kaktekus-ip)](https://pypi.org/project/kaktekus-ip/)
-[![GitHub Release](https://img.shields.io/github/v/release/kaktekus871/kaktekus-ip?include_prereleases)](https://github.com/kaktekus871/kaktekus-ip/releases)
 
-A lightweight cross-platform CLI tool for public and local IP address detection.
+A lightweight, cross-platform command-line utility for IP address discovery, IP geolocation, network interface inspection, and network connectivity diagnostics.
 
-No need to open websites or search through system settings. Just run `kip` in your terminal.
+**Simple tools for everyday tasks.**
 
 ## Features
 
-- Public and local IP address detection.
-- IPv4 and IPv6 support.
-- Network interface listing.
-- Automatic fallback IP services.
-- Secure HTTPS requests with certificate verification.
-- Colored terminal output.
-- JSON output for scripts and automation.
-- Debug mode for network diagnostics.
-- Cross-platform support for macOS, Windows, and Linux.
-- Simple installation with pip or pipx.
-- Open-source software under the MIT License.
-
-## Preview
-
-```text
-$ kip
-
-🌵 kaktekus IP  v0.5.0
-
-Public IPv4   203.0.113.42
-Local IPv4    192.168.1.105
-```
-
-The IP addresses above are examples.
+- Public and local IPv4 detection
+- Public and local IPv6 detection
+- Concurrent dual-stack IP discovery
+- Network interface inspection
+- Public IP geolocation
+- Country, region, city, ISP, organization, ASN, and timezone information
+- DNS, TCP, HTTPS, IPv4, and IPv6 diagnostics
+- HTTPS response time measurement
+- Configurable network operation timeout
+- Automatic fallback between public IP services
+- Secure HTTPS connections
+- Cached SSL context
+- Rich terminal interface
+- Machine-readable JSON output
+- Optional colorless output
+- Debug logging
+- Cross-platform compatibility
+- Standalone executable builds
+- Automated testing and release workflows
 
 ## Requirements
 
-- Python 3.10 or newer.
-- Internet connection for public IP detection.
+- Python 3.10 or newer when installing the Python package
+- Internet connectivity for public IP discovery, geolocation, and external connectivity checks
 
-All required Python dependencies are installed automatically.
+Standalone executables do not require a separate Python installation.
 
 ## Installation
 
-### Using pip
+### PyPI
 
 ```bash
-pip install kaktekus-ip
+python -m pip install kaktekus-ip
 ```
 
-### Using pipx (recommended)
+### pipx (recommended)
 
 ```bash
 pipx install kaktekus-ip
 ```
 
-Using pipx keeps the application and its dependencies isolated from other Python packages.
+### Standalone executables
 
-### Installing from source
+Download an archive for your operating system from [GitHub Releases](https://github.com/kaktekus871/kaktekus-ip/releases).
 
-Clone the repository:
+Available build targets:
+
+| Platform | Architecture |
+|---|---|
+| macOS | Apple Silicon (ARM64) |
+| macOS | Intel (x64) |
+| Windows | x64 |
+| Linux | x64 |
+
+Extract the archive and run the included `kip` or `kip.exe` executable.
+
+Standalone builds may be subject to operating system security restrictions. Linux compatibility depends on the distribution and system libraries.
+
+### Install from source
 
 ```bash
 git clone https://github.com/kaktekus871/kaktekus-ip.git
 cd kaktekus-ip
+python -m pip install .
 ```
 
-#### macOS and Linux
-
-```bash
-python3 -m pip install .
-```
-
-#### Windows
-
-```powershell
-py -m pip install .
-```
-
-Alternatively, if you have pipx installed:
-
-```bash
-pipx install .
-```
-
-## Updating
-
-### Using pip
-
-```bash
-pip install --upgrade kaktekus-ip
-```
-
-### Using pipx
-
-```bash
-pipx upgrade kaktekus-ip
-```
-
-## Uninstalling
-
-### Using pip
-
-```bash
-pip uninstall kaktekus-ip
-```
-
-### Using pipx
-
-```bash
-pipx uninstall kaktekus-ip
-```
-
-## Usage
-
-Run the following command to display your public and local IPv4 addresses:
+## Quick Start
 
 ```bash
 kip
 ```
 
-### Available commands
+Example output:
+
+```text
+🌵 kaktekus IP  v0.6.0
+
+Public IPv4   203.0.113.42
+Local IPv4    192.168.1.105
+```
+
+## Usage
 
 | Command | Description |
 |---|---|
-| `kip` | Show public and local IPv4 addresses |
-| `kip -4` | Use IPv4 |
-| `kip -6` | Use IPv6 |
-| `kip -p` | Show public IP only |
-| `kip -l` | Show local IP only |
-| `kip -a` | Show network interfaces |
-| `kip -a -4` | Show IPv4 interfaces |
-| `kip -a -6` | Show IPv6 interfaces |
-| `kip -j` | Output data as JSON |
+| `kip` | Show public and local IPv4 |
+| `kip -p`, `kip --public` | Show public IP only |
+| `kip -l`, `kip --local` | Show local IP only |
+| `kip -a`, `kip --all` | Show network interfaces |
+| `kip -4`, `kip --ipv4` | Select IPv4 |
+| `kip -6`, `kip --ipv6` | Select IPv6 |
+| `kip -d`, `kip --dual` | Show IPv4 and IPv6 |
+| `kip -i`, `kip --info` | Show public IP geolocation |
+| `kip -c`, `kip --check` | Run network diagnostics |
+| `kip -t 5`, `kip --timeout 5` | Set network operation timeout |
+| `kip -j`, `kip --json` | Enable JSON output |
 | `kip --no-color` | Disable colored output |
-| `kip --debug` | Show diagnostic information |
-| `kip -v` | Show application version |
-| `kip -h` | Show help |
+| `kip --debug` | Enable debug logging |
+| `kip -v`, `kip --version` | Show application version |
+| `kip -h`, `kip --help` | Show command-line help |
 
-### Command examples
+The public, local, interfaces, information, diagnostics, and dual-stack modes are mutually exclusive.
 
-Show public IPv4:
+IPv4 and IPv6 selectors cannot be combined with dual-stack or diagnostics mode.
 
-```bash
-kip -p -4
-```
-
-Show public IPv6:
-
-```bash
-kip -p -6
-```
-
-Show local IPv4:
-
-```bash
-kip -l -4
-```
-
-Show all network interfaces:
-
-```bash
-kip -a
-```
-
-Show network interfaces as JSON:
-
-```bash
-kip -a --json
-```
-
-Enable IPv6 diagnostics:
-
-```bash
-kip -6 --debug
-```
-
-Disable colored output:
-
-```bash
-kip --no-color
-```
-
-Run the application as a Python module:
+The application can also be executed as a Python module:
 
 ```bash
 python -m kaktekus_ip
 ```
 
+## Dual Stack
+
+```bash
+kip --dual
+```
+
+```text
+🌵 Dual Stack  v0.6.0
+
+IPv4
+Public IPv4   203.0.113.42
+Local IPv4    192.168.1.105
+
+IPv6
+Public IPv6   Unavailable
+Local IPv6    2001:db8::42
+```
+
+IPv4 and IPv6 discovery run concurrently.
+
+Unavailable IPv6 connectivity does not necessarily indicate a problem with the application or the network.
+
+## IP Geolocation
+
+```bash
+kip --info
+```
+
+```text
+🌵 IP Information  v0.6.0
+
+Public IPv4    203.0.113.42
+Country        Netherlands (NL)
+Region         North Holland
+City           Amsterdam
+ISP            Example Networks
+Organization   Example Networks
+ASN            AS64496
+Timezone       Europe/Amsterdam
+```
+
+To request IPv6 information:
+
+```bash
+kip --info -6
+```
+
+Geolocation data is provided by IPWhois through its external API and is subject to the provider's terms and availability.
+
+IP geolocation is approximate and may describe a VPN, proxy, hosting provider, or network gateway rather than the physical location of a device.
+
+## Network Diagnostics
+
+```bash
+kip --check
+```
+
+```text
+🌵 Network Check  v0.6.0
+
+Internet         Connected
+DNS resolution   Available
+TCP connection   Available
+HTTPS            Available
+Public IPv4      Available
+Public IPv6      Unavailable
+
+HTTPS status     200
+Response time    124.80 ms
+```
+
+Diagnostics include:
+
+- System hostname resolution
+- External TCP connectivity
+- HTTPS connectivity
+- HTTPS response status
+- HTTPS response time
+- Public IPv4 availability
+- Public IPv6 availability
+
+Checks run concurrently.
+
+The diagnostics test selected external endpoints. They do not guarantee connectivity to every internet service.
+
+HTTPS response time is not equivalent to ICMP ping latency.
+
+## Network Timeout
+
+```bash
+kip --timeout 5
+kip --dual --timeout 2.5
+kip --check --timeout 10
+```
+
+The default network operation timeout is 3 seconds.
+
+The timeout must be a positive, finite number.
+
+It applies to individual network operations rather than the entire application runtime. DNS resolution and fallback requests may increase the total execution time.
+
 ## JSON Output
 
-JSON output is useful for scripts, automation, and integration with other applications.
+JSON output is suitable for scripts and automation.
 
 ```bash
 kip --json
 ```
-
-Example output:
 
 ```json
 {
@@ -211,68 +242,123 @@ Example output:
 }
 ```
 
-Unavailable IP addresses are represented as `null`.
+Extended JSON modes:
 
-Diagnostic messages are written to stderr and do not interfere with JSON output.
+```bash
+kip --dual --json
+kip --info --json
+kip --check --json
+kip --all --json
+```
+
+Unavailable IP addresses and optional information are represented by `null`.
+
+Debug logging is written to standard error rather than standard output.
+
+All IP addresses, locations, and timings shown in the examples are illustrative.
 
 ## Exit Codes
 
 | Code | Description |
 |---|---|
-| `0` | Requested operation completed successfully |
-| `1` | One or more requested IP addresses or interfaces are unavailable |
-| `2` | Invalid command-line arguments |
+| 0 | Requested operation succeeded |
+| 1 | Requested information or connectivity was unavailable |
+| 2 | Invalid command-line arguments |
 
-## VPN and IPv6
+In dual-stack mode, at least one available IP address is sufficient for success.
 
-When using a VPN, the public IP address may belong to the VPN server.
+In diagnostics mode, at least one successful external connectivity check is sufficient for success.
 
-The local IP address is determined by the operating system's selected network route and may belong to a virtual network interface.
+## Updating
 
-Public IPv6 detection requires working IPv6 connectivity.
+Using pip:
 
-An unavailable public IPv6 address does not necessarily indicate an application error.
+```bash
+python -m pip install --upgrade kaktekus-ip
+```
 
-## Privacy
+Using pipx:
 
-Public IP detection uses external HTTPS services:
+```bash
+pipx upgrade kaktekus-ip
+```
 
-- [ipify](https://www.ipify.org/)
-- Amazon AWS Check IP
-- [icanhazip](https://icanhazip.com/)
+## Uninstalling
 
-These services receive network requests and can see the public IP address associated with the connection.
+Using pip:
 
-Local IP detection and network interface listing do not require requests to external IP services.
+```bash
+python -m pip uninstall kaktekus-ip
+```
 
-The application does not intentionally collect analytics, store IP address history, or transmit local network addresses to these services.
+Using pipx:
+
+```bash
+pipx uninstall kaktekus-ip
+```
+
+## Privacy and External Services
+
+kaktekus IP does not intentionally collect analytics or transmit telemetry to the project author.
+
+Public IP discovery uses external HTTPS services:
+
+- api.ipify.org
+- api6.ipify.org
+- checkip.amazonaws.com
+- ipv4.icanhazip.com
+- ipv6.icanhazip.com
+
+The optional geolocation mode uses:
+
+- ipwho.is
+
+Network diagnostics additionally use:
+
+- example.com
+
+External services can observe the source IP address of incoming connections. Geolocation requests also contain the public IP address being queried.
+
+Geolocation is requested only when the information mode is explicitly selected.
+
+Local IP discovery uses operating system routing information. Network interface inspection uses local system information.
+
+Third-party services are governed by their respective privacy policies and terms of service.
+
+IPWhois resources:
+
+- [API documentation](https://ipwhois.io/documentation)
+- [Terms of service](https://ipwhois.io/terms)
 
 ## Security
 
-- Public IP detection uses HTTPS.
-- SSL/TLS certificate verification is enabled.
-- Responses from external IP services are validated.
-- Alternative IP services are used when a request fails.
-
-If you discover a security issue, please report it responsibly.
+- HTTPS certificate verification is enabled.
+- System certificate authorities and the certifi CA bundle are used.
+- Public IP responses are validated.
+- Geolocation requests exclude private and selected special-purpose IP addresses.
+- Geolocation response sizes are limited.
+- Network failures are handled without intentionally disabling certificate verification.
+- No API credentials are embedded in the application.
 
 ## Dependencies
 
 | Dependency | Purpose |
 |---|---|
-| [certifi](https://pypi.org/project/certifi/) | Trusted SSL/TLS certificates |
-| [psutil](https://pypi.org/project/psutil/) | Network interface information |
-| [rich](https://pypi.org/project/rich/) | Terminal formatting and colors |
+| certifi | Trusted CA certificate bundle |
+| psutil | Network interface information |
+| rich | Terminal output |
+
+The application also uses Python standard library modules for networking, concurrency, JSON processing, and command-line argument parsing.
 
 ## Platform Support
 
-| Platform | Status |
-|---|---|
-| macOS | Tested locally and via GitHub Actions |
-| Windows | Tested via GitHub Actions |
-| Linux | Tested via GitHub Actions |
+- macOS
+- Windows
+- Linux
 
-Automated tests cover Python versions 3.10 through 3.14.
+Automated tests are configured for Python 3.10 through 3.14 on all three operating systems.
+
+Actual connectivity and IP availability depend on the operating system, network configuration, VPN, proxy, firewall, and internet provider.
 
 ## Project Structure
 
@@ -280,21 +366,31 @@ Automated tests cover Python versions 3.10 through 3.14.
 kaktekus-ip/
 ├── .github/
 │   └── workflows/
-│       └── tests.yml
+│       ├── tests.yml
+│       ├── release.yml
+│       └── publish.yml
 ├── kaktekus_ip/
 │   ├── __init__.py
 │   ├── __main__.py
 │   ├── cli.py
+│   ├── constants.py
+│   ├── diagnostics.py
+│   ├── geo.py
 │   ├── network.py
 │   └── ui.py
 ├── tests/
 │   ├── test_cli.py
-│   └── test_network.py
+│   ├── test_cli_extended.py
+│   ├── test_diagnostics.py
+│   ├── test_geo.py
+│   ├── test_network.py
+│   └── test_network_extended.py
 ├── .gitignore
 ├── CHANGELOG.md
+├── launcher.py
 ├── LICENSE
-├── README.md
-└── pyproject.toml
+├── pyproject.toml
+└── README.md
 ```
 
 ## Development
@@ -306,135 +402,120 @@ git clone https://github.com/kaktekus871/kaktekus-ip.git
 cd kaktekus-ip
 ```
 
-Install the project with development dependencies:
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Activate it on Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install development dependencies:
 
 ```bash
 python -m pip install -e ".[dev]"
 ```
 
-### Run tests
+### Code Quality
+
+```bash
+python -m ruff check .
+python -m ruff format --check .
+```
+
+### Automated Tests
 
 ```bash
 python -m pytest
 ```
 
-### Check code quality
-
-```bash
-python -m ruff check .
-```
-
-### Automatically fix linting issues
-
-```bash
-python -m ruff check --fix .
-```
-
-### Format code
-
-```bash
-python -m ruff format .
-```
-
-### Check test coverage
+### Test Coverage
 
 ```bash
 python -m pytest --cov=kaktekus_ip --cov-report=term-missing
 ```
 
-### Build the package
+### Build and Validate
 
 ```bash
 python -m build
-```
-
-### Validate the package
-
-```bash
 python -m twine check --strict dist/*
 ```
 
 ## Continuous Integration
 
-The project uses GitHub Actions for automated testing.
+GitHub Actions workflows are configured for:
 
-The CI workflow includes:
-
-- Cross-platform testing.
-- Multiple Python versions.
-- Code quality checks with Ruff.
-- Automated tests with pytest.
-- Test coverage checks.
-- CLI installation verification.
-- Python package building.
-
-View the latest results on the [GitHub Actions page](https://github.com/kaktekus871/kaktekus-ip/actions).
+- Automated testing
+- Code quality checks
+- Python package builds
+- Cross-platform standalone executable builds
+- SHA-256 release checksums
+- PyPI Trusted Publishing
 
 ## Roadmap
 
-- [x] Public and local IPv4 detection
-- [x] Command-line arguments
-- [x] SSL certificate support
-- [x] Fallback IP services
+### Completed
+
+- [x] Public and local IPv4 discovery
 - [x] IPv6 support
-- [x] Network interface listing
-- [x] Colored terminal output
+- [x] Network interface inspection
+- [x] Rich terminal interface
 - [x] JSON output
-- [x] Debug mode
 - [x] Automated tests
-- [x] Code quality checks
-- [x] Cross-platform CI verification
-- [x] Python package building
-- [x] GitHub publication
-- [x] TestPyPI publication
-- [x] Official PyPI publication
+- [x] Official PyPI package
 - [x] GitHub Releases
-- [x] Standalone macOS ARM64 executable
-- [x] Standalone macOS x64 executable
-- [x] Standalone Windows executable
-- [x] Standalone Linux executable
-- [ ] Real-world public IPv6 verification
-- [ ] Trusted Publishing
-- [ ] Automated release pipeline
+- [x] Standalone executables
+- [x] Dual-stack mode
+- [x] Configurable timeout
+- [x] IP geolocation
+- [x] Network diagnostics
+
+### Planned
+
+- [ ] Verify automated PyPI Trusted Publishing
+- [ ] Verify public IPv6 on an IPv6-enabled network
+- [ ] Additional network diagnostic capabilities
+- [ ] Improved standalone executable distribution
+- [ ] Signed release artifacts
 - [ ] Stable v1.0.0 release
 
 ## Contributing
 
-Contributions, bug reports, and feature suggestions are welcome.
+Contributions, suggestions, and bug reports are welcome.
 
-1. Fork the repository.
-2. Create a feature branch.
-3. Make your changes.
-4. Run tests and code quality checks.
-5. Submit a pull request.
+Please open an issue or submit a pull request.
 
-Report bugs or request features through [GitHub Issues](https://github.com/kaktekus871/kaktekus-ip/issues).
-
-## Project Links
+## Links
 
 - [GitHub Repository](https://github.com/kaktekus871/kaktekus-ip)
-- [PyPI](https://pypi.org/project/kaktekus-ip/)
-- [TestPyPI](https://test.pypi.org/project/kaktekus-ip/)
-- [GitHub Actions](https://github.com/kaktekus871/kaktekus-ip/actions)
+- [PyPI Package](https://pypi.org/project/kaktekus-ip/)
 - [GitHub Releases](https://github.com/kaktekus871/kaktekus-ip/releases)
-- [Issue Tracker](https://github.com/kaktekus871/kaktekus-ip/issues)
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md) for the complete version history.
+- [Issues](https://github.com/kaktekus871/kaktekus-ip/issues)
+- [Changelog](CHANGELOG.md)
 
 ## License
 
-This project is open-source software licensed under the [MIT License](LICENSE).
+This project is licensed under the MIT License.
 
-Copyright © 2026 kaktekus.
+See [LICENSE](LICENSE) for details.
 
 ## Author
 
-Developed by **[kaktekus](https://github.com/kaktekus871)** 🌵
+**kaktekus**
+
+[GitHub — kaktekus871](https://github.com/kaktekus871)
 
 ---
 
-**🌵 kaktekus IP**
-
-*Simple tools for everyday tasks.*
+🌵 **Simple tools for everyday tasks.**
