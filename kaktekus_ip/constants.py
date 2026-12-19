@@ -29,3 +29,12 @@ LOCAL_IPV6_TARGET = (
 GEO_API_URL = "https://ipwho.is/"
 
 GEO_MAX_RESPONSE_SIZE = 65536
+
+# Network diagnostics settings
+DNS_CHECK_HOST = "example.com"
+
+HTTPS_CHECK_URL = "https://example.com/"
+
+HTTPS_CHECK_HOST = "example.com"
+
+HTTPS_CHECK_PORT = 443
