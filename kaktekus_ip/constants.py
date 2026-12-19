@@ -24,3 +24,8 @@ LOCAL_IPV6_TARGET = (
     0,
     0,
 )
+
+# IP geolocation settings
+GEO_API_URL = "https://ipwho.is/"
+
+GEO_MAX_RESPONSE_SIZE = 65536
