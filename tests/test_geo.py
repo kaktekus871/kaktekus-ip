@@ -63,6 +63,12 @@ def test_get_ip_info_success(ip, version):
         "10.0.0.1",
         "::1",
         "fe80::1",
+        "0.0.0.0",
+        "255.255.255.255",
+        "224.0.0.1",
+        "239.255.255.250",
+        "ff02::1",
+        "::",
     ],
 )
 def test_get_ip_info_invalid_or_private(ip):
@@ -141,3 +147,60 @@ def test_get_ip_info_mismatched_address():
 def test_get_ip_info_invalid_timeout(timeout):
     with pytest.raises(ValueError):
         get_ip_info("8.8.8.8", timeout=timeout)
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        [],
+        None,
+        "invalid",
+        123,
+        {},
+        {"success": True},
+        {"success": True, "ip": None},
+        {"success": True, "ip": "invalid"},
+    ],
+)
+def test_get_ip_info_unexpected_response(data):
+    with patch(
+        "kaktekus_ip.geo.urllib.request.urlopen",
+        return_value=mock_response(data),
+    ):
+        assert get_ip_info("8.8.8.8") is None
+
+
+def test_get_ip_info_oversized_response():
+    from kaktekus_ip.constants import GEO_MAX_RESPONSE_SIZE
+
+    response = MagicMock()
+
+    response.__enter__.return_value.read.return_value = b"x" * (
+        GEO_MAX_RESPONSE_SIZE + 1
+    )
+
+    with patch(
+        "kaktekus_ip.geo.urllib.request.urlopen",
+        return_value=response,
+    ):
+        assert get_ip_info("8.8.8.8") is None
+
+
+def test_get_ip_info_invalid_nested_fields():
+    data = {
+        "success": True,
+        "ip": "8.8.8.8",
+        "connection": [],
+        "timezone": "invalid",
+    }
+
+    with patch(
+        "kaktekus_ip.geo.urllib.request.urlopen",
+        return_value=mock_response(data),
+    ):
+        result = get_ip_info("8.8.8.8")
+
+    assert result is not None
+    assert result["isp"] is None
+    assert result["asn"] is None
+    assert result["timezone"] is None

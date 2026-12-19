@@ -28,8 +28,13 @@ def get_ip_info(ip, timeout=DEFAULT_TIMEOUT):
         logger.debug("Invalid IP address")
         return None
 
-    if not address.is_global:
-        logger.debug("Geolocation requires a public IP address")
+    if (
+        not address.is_global
+        or address.is_multicast
+        or address.is_reserved
+        or address.is_unspecified
+    ):
+        logger.debug("Geolocation requires a public unicast IP address")
         return None
 
     url = f"{GEO_API_URL}{address}"
