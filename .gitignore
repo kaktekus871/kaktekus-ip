@@ -1,14 +1,22 @@
+# Python bytecode
 __pycache__/
 *.py[cod]
-*.egg-info/
+
+# Virtual environments
 .venv/
+.venv-build/
 venv/
+
+# Python packaging
 build/
 dist/
-.DS_Store
-.idea/
-.vscode/
+*.egg-info/
 
+# Standalone builds
+release/
+*.spec
+
+# Testing and code quality
 .pytest_cache/
 .ruff_cache/
 .coverage
@@ -16,7 +24,9 @@ dist/
 htmlcov/
 coverage.xml
 
-# Standalone builds
-.venv-build/
-*.spec
-release/
+# Operating system files
+.DS_Store
+
+# IDE and editors
+.idea/
+.vscode/
